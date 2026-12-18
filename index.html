@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ОГЭ История — тренажёр</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#2563eb;--ok:#16a34a;--bad:#dc2626;--line:#e2e8f0;--radius:18px;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--accent);color:#fff;transition:.15s}
+button:hover{transform:translateY(-1px)}
+button.secondary{background:#eef2ff;color:#1e3a8a}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+button.ok{background:var(--ok)}
+button.bad{background:var(--bad)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.app{max-width:1180px;margin:0 auto;padding:14px}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.dot{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:grid;place-items:center;color:#fff}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:13px}
+.pill b{color:var(--accent)}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:14px}
+nav{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:8px;height:max-content;box-shadow:var(--shadow)}
+nav button{width:100%;background:transparent;color:var(--text);display:flex;gap:8px;align-items:center;text-align:left;margin:4px 0;padding:9px}
+nav button.active{background:#eff6ff;color:var(--accent);font-weight:700}
+main{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);animation:pop .2s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h1,h2,h3{margin:0 0 10px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:10px}
+.modes{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.mode-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--text);display:flex;flex-direction:column;gap:4px}
+.bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);transition:width .4s}
+.flashcard{min-height:240px;display:grid;place-items:center;text-align:center;padding:22px;border:2px dashed #bfdbfe;border-radius:18px;background:linear-gradient(180deg,#fff,#f8fbff)}
+.flashcard .q{font-size:21px;font-weight:800;line-height:1.35}
+.flashcard .a{font-size:19px;color:#1e3a8a;margin-top:10px;line-height:1.35}
+.options{display:grid;gap:10px;margin-top:12px}
+.option{text-align:left;background:#fff;color:var(--text);border:1px solid var(--line);padding:13px;border-radius:13px}
+.option.correct{border-color:#86efac;background:#f0fdf4}
+.option.wrong{border-color:#fca5a5;background:#fef2f2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.big{font-size:26px;font-weight:900}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px}
+.ach{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
+.ach.done{background:#f0fdf4;border-color:#86efac}
+.timeline{position:relative;padding-left:20px}
+.timeline:before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:#bfdbfe}
+.tl-item{position:relative;margin-bottom:12px}
+.tl-item:before{content:"";position:absolute;left:-18px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+.sort-item{display:flex;gap:8px;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match button{text-align:left;background:#fff;color:var(--text);border:1px solid var(--line)}
+.match button.sel{border-color:var(--accent);background:#eff6ff}
+.match button.solved{background:#f0fdf4;border-color:#86efac;opacity:.75}
+input[type=text],input[type=email],input[type=password]{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px}
+.small{font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,1fr)}.match{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="dot">5</div><span id="appTitle">ОГЭ История</span></div>
+    <div class="controls">
+      <select id="catSel" onchange="setCategory(this.value)"></select>
+      <button class="secondary" id="langBtn" onclick="toggleLang()">EN</button>
+      <div class="pill">XP: <b id="xp">0</b></div>
+      <div class="pill"><span id="lblLvl">Ур.</span>: <b id="lvl">1</b></div>
+      <div class="pill"><span id="lblStreak">Серия</span>: <b id="streak">0</b></div>
+      <button id="installBtn" class="secondary" style="display:none">Install</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="nav"></nav>
+    <main id="view"></main>
+  </div>
+</div>
+<script src="data-dates.js"></script>
+<script src="data-extra.js"></script>
+<script src="app.js"></script>
+</body>
+  </html>
