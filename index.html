@@ -88,8 +88,14 @@ input[type=text],input[type=email],input[type=password]{width:100%;padding:11px;
     <main id="view"></main>
   </div>
 </div>
-<script src="data-dates.js"></script>
-<script src="data-extra.js"></script>
-<script src="app.js"></script>
+<div id="err" style="color:#dc2626;padding:12px;font-size:14px;white-space:pre-wrap"></div>
+<script>
+window.addEventListener('error', function(e){
+  var d = document.getElementById('err');
+  if(d) d.textContent += (e.message || 'Ошибка загрузки') + ' ' + (e.filename || (e.target && e.target.src) || '') + '\n';
+}, true);
+</script>
+<script src="data-dates.js" onerror="document.getElementById('err').textContent+='Не загружен data-dates.js. '"></script>
+<script src="data-extra.js" onerror="document.getElementById('err').textContent+='Не загружен data-extra.js. '"></script>
+<script src="app.js" onerror="document.getElementById('err').textContent+='Не загружен app.js. '"></script>
 </body>
-  </html>
