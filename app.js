@@ -32,16 +32,16 @@ function items(){
  return TERMS.map((x,i)=>({i,key:"t|"+i,title:lang==="ru"?x[0]:x[1],desc:lang==="ru"?x[2]:x[3],year:0}));
 }
 function stat(key){return S.stats[key]||{c:0,w:0,box:0}}
-function mark(key,ok){touch();const st=stat(key);if(ok){st.c++;st.box=Math.min(5,st.box+1);S.xp+=10}else{st.w++;st.box=0;S.xp+=2}S.stats[key]=st;save();top();achCheck()}
+function mark(key,ok){touch();const st=stat(key);if(ok){st.c++;st.box=Math.min(5,st.box+1);S.xp+=10}else{st.w++;st.box=0;S.xp+=2}S.stats[key]=st;save();renderTop();achCheck()}
 function touch(){const d=today();if(S.lastDay===d)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.toISOString().slice(0,10);S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=d;save()}
 function achCheck(){const tot=Object.values(S.stats).reduce((a,s)=>a+s.c,0);const add=x=>{if(!S.ach.includes(x)){S.ach.push(x);save()}};if(tot>=1)add("first");if(tot>=10)add("ten");if(tot>=100)add("hundred");if(S.streak>=3)add("streak3");if(Math.floor(S.xp/100)+1>=5)add("lvl5");if(Object.keys(S.stats).length>=50)add("explorer")}
-function top(){document.getElementById("xp").textContent=S.xp;document.getElementById("lvl").textContent=Math.floor(S.xp/100)+1;document.getElementById("streak").textContent=S.streak;document.getElementById("appTitle").textContent=t("title");document.getElementById("lblLvl").textContent=t("lvl");document.getElementById("lblStreak").textContent=t("streak");document.getElementById("langBtn").textContent=lang==="ru"?"EN":"RU";const cs=document.getElementById("catSel");cs.innerHTML=`<option value="dates">${t("dates")}</option><option value="figures">${t("figures")}</option><option value="terms">${t("terms")}</option>`;cs.value=cat}
+function renderTop(){document.getElementById("xp").textContent=S.xp;document.getElementById("lvl").textContent=Math.floor(S.xp/100)+1;document.getElementById("streak").textContent=S.streak;document.getElementById("appTitle").textContent=t("title");document.getElementById("lblLvl").textContent=t("lvl");document.getElementById("lblStreak").textContent=t("streak");document.getElementById("langBtn").textContent=lang==="ru"?"EN":"RU";const cs=document.getElementById("catSel");cs.innerHTML=`<option value="dates">${t("dates")}</option><option value="figures">${t("figures")}</option><option value="terms">${t("terms")}</option>`;cs.value=cat}
 function setCategory(v){cat=v;S.cat=v;save();resetViews();mode="dashboard";nav();render()}
 function toggleLang(){lang=lang==="ru"?"en":"ru";S.lang=lang;save();resetViews();nav();render()}
 function resetViews(){fc.i=null;qz.i=null;inp.i=null;tf.i=null;mt.idx=[];sort.list=[];daily.queue=[]}
 function nav(){document.getElementById("nav").innerHTML=MODES.map(([id,key,ico])=>`<button class="${mode===id?"active":""}" onclick="go('${id}')"><span>${ico}</span>${t(key)}</button>`).join("")}
 function go(m){mode=m;nav();render();window.scrollTo({top:0,behavior:"smooth"})}
-function render(){const v=document.getElementById("view");const f={dashboard:dash,cards:cards,quiz:quiz,input:inpView,tf:tfView,match:matchView,timeline:tlView,sort:sortView,daily:dailyView,mistakes:misView,achievements:achView,account:accView}[mode];v.innerHTML=f?f():dash();top()}
+function render(){const v=document.getElementById("view");const f={dashboard:dash,cards:cards,quiz:quiz,input:inpView,tf:tfView,match:matchView,timeline:tlView,sort:sortView,daily:dailyView,mistakes:misView,achievements:achView,account:accView}[mode];v.innerHTML=f?f():dash();renderTop()}
 
 function dash(){const arr=items(),m=arr.filter(x=>stat(x.key).box>=2).length,p=Math.round(m/arr.length*100);return `<div class="card"><h1>${t("title")}</h1><p class="muted">${t("dates")} / ${t("figures")} / ${t("terms")} — FIPI OGE</p><div class="statgrid"><div class="stat"><div class="muted">${t("total")}</div><div class="big">${arr.length}</div></div><div class="stat"><div class="muted">${t("done")}</div><div class="big">${m}</div></div><div class="stat"><div class="muted">XP</div><div class="big">${S.xp}</div></div><div class="stat"><div class="muted">${t("lvl")}</div><div class="big">${Math.floor(S.xp/100)+1}</div></div></div><div style="margin-top:12px"><div class="row"><b>${t("progress")}</b><span>${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div><div class="grid modes" style="margin-top:18px">${MODES.filter(x=>x[0]!=="dashboard").map(([id,k,ico])=>`<button class="mode-card" onclick="go('${id}')"><span style="font-size:22px">${ico}</span><b>${t(k)}</b></button>`).join("")}</div></div>`}
 
@@ -85,4 +85,4 @@ async function cloudLoad(){if(!S.token)return alert("Sign in first");const r=awa
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvt=e;document.getElementById("installBtn").style.display="inline-block"});
 document.getElementById("installBtn").onclick=async()=>{if(!promptEvt)return;promptEvt.prompt();promptEvt=null;document.getElementById("installBtn").style.display="none"};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
-nav();top();render();
+nav();renderTop();render();
